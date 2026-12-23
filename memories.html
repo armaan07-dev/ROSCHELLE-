@@ -43,6 +43,42 @@ canvas{left:auto;right:0;width:61%;height:100%}
 }
 @media(prefers-reduced-motion:reduce){.glimmer{animation:none}}
 </style>
+
+<style>
+body{background:radial-gradient(ellipse at 50% 48%,#301222,#100912 58%,#050408)}
+canvas{left:0;right:0;width:100%;height:100%}
+.gardenTitle{position:fixed;z-index:3;top:3vh;left:0;right:0;text-align:center;pointer-events:none;color:#ffe2ed;text-shadow:0 2px 12px #000}
+.gardenTitle small{font:10px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.gardenTitle h1{font:400 clamp(34px,6vw,70px) Georgia,serif;margin:2px 0}
+.floatingPhotos{position:fixed;inset:0;z-index:4;pointer-events:none}
+.memoryCard{position:absolute;pointer-events:auto;width:clamp(115px,19vw,235px);border:1px solid #ffc9de;border-radius:12px;background:linear-gradient(145deg,#ffe2ed,#db94b1);color:#571e38;padding:8px 8px 10px;box-shadow:0 12px 28px #0009,0 0 18px #f27aab55;cursor:pointer;animation:floatPhoto 5s ease-in-out infinite;transform:rotate(var(--angle));transition:box-shadow .25s}
+.memoryCard img{display:block;width:100%;height:clamp(125px,29vh,285px);object-fit:cover;border-radius:7px}
+.memoryCard span{display:block;font:italic clamp(12px,1.5vw,19px) Georgia,serif;line-height:1.2;margin:8px 2px 0}
+.memoryCard:nth-child(1){left:5%;top:18%;--angle:-8deg;animation-delay:-1s}
+.memoryCard:nth-child(2){right:5%;top:16%;--angle:8deg;animation-delay:-3s}
+.memoryCard:nth-child(3){left:9%;bottom:7%;--angle:5deg;animation-delay:-2s}
+.memoryCard:nth-child(4){right:9%;bottom:6%;--angle:-6deg;animation-delay:-4s}
+.memoryCard:hover,.memoryCard:focus-visible{animation-play-state:paused;box-shadow:0 0 28px #ff93bd;z-index:5}
+@keyframes floatPhoto{0%,100%{transform:translateY(0) rotate(var(--angle))}50%{transform:translateY(-12px) rotate(calc(var(--angle) + 3deg))}}
+#viewer{position:fixed;z-index:10;background:#22121e;color:#ffe1ed;border:1px solid #e8a1bc;border-radius:18px;text-align:center;padding:14px;max-width:86vw;max-height:90vh}
+#viewer::backdrop{background:#100812c9}
+#viewer img{display:block;max-width:75vw;width:auto;height:min(62vh,550px);object-fit:contain;border-radius:9px}
+#viewer p{font:italic 21px Georgia,serif;margin:10px}
+#viewer button{border:1px solid #d28da8;background:#32172a;color:#ffe1ed;border-radius:30px;padding:6px 13px;font-size:20px;cursor:pointer;margin:2px}
+#closeView{position:absolute;right:12px;top:12px}
+@media(max-width:700px){
+ canvas{opacity:.58}
+ .gardenTitle{top:2vh}
+ .memoryCard{width:clamp(100px,26vw,150px);padding:5px 5px 7px}
+ .memoryCard img{height:clamp(105px,20vh,190px)}
+ .memoryCard span{font-size:12px;margin:5px 1px 0}
+ .memoryCard:nth-child(1){left:3%;top:17%}
+ .memoryCard:nth-child(2){right:3%;top:17%}
+ .memoryCard:nth-child(3){left:4%;bottom:9%}
+ .memoryCard:nth-child(4){right:4%;bottom:9%}
+}
+@media(prefers-reduced-motion:reduce){.memoryCard{animation:none}.glimmer{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -416,53 +452,34 @@ function frameLoop(now) {
 requestAnimationFrame(frameLoop);
 </script>
 
+
 <div id="gardenGlow" aria-hidden="true"></div>
-<section id="gallery" aria-label="Roschelle's photo memories">
-<p class="eyebrow">A little garden for</p><h1>Roschelle</h1>
-<div id="card">
-<img id="portrait" src="photos/memory-1.jpg" alt="Roschelle with a strawberry filter">
-<p id="caption" aria-live="polite">Strawberry sunshine 🍓</p>
-</div>
-<div id="controls">
-<button id="prev" aria-label="Previous photo">‹</button>
-<div id="dots"></div>
-<button id="next" aria-label="Next photo">›</button>
-<button id="play" aria-label="Pause slideshow">Ⅱ</button>
-</div>
-<p id="dedicationNote">A bouquet and a few sweet memories ♡</p>
+<header class="gardenTitle"><small> A little garden for </small><h1>Roschelle</h1></header>
+<section class="floatingPhotos" aria-label="Roschelle's floating photo memories">
+ <button class="memoryCard" data-i="0"><img src="photos/memory-1.jpg" alt="Roschelle with a strawberry filter"><span>Strawberry sunshine 🍓</span></button>
+ <button class="memoryCard" data-i="1"><img src="photos/memory-2.jpg" alt="Roschelle smiling"><span>That smile brightens the day 💗</span></button>
+ <button class="memoryCard" data-i="2"><img src="photos/memory-3.jpg" alt="Roschelle making a peace sign"><span>Peace signs & puppy eyes 🐾</span></button>
+ <button class="memoryCard" data-i="3"><img src="photos/memory-4.jpg" alt="Roschelle with strawberry glasses"><span>Strawberry snack time 🍞🍓</span></button>
 </section>
+<dialog id="viewer"><button id="closeView" aria-label="Close photo">×</button><img id="largePhoto" alt=""><p id="largeCaption"></p><div><button id="backView" aria-label="Previous photo">‹</button><button id="nextView" aria-label="Next photo">›</button></div></dialog>
 <script>
 (() => {
- const captions=['Strawberry sunshine 🍓','That smile could brighten the whole day 💗','Peace signs and puppy eyes 🐾✌️','Strawberry glasses & snack time 🍞🍓'];
- const alts=['Roschelle with a strawberry filter','Roschelle smiling','Roschelle in a cap and glasses making a peace sign','Roschelle with strawberry glasses and a snack'];
- const img=document.getElementById('portrait'), caption=document.getElementById('caption'), dots=document.getElementById('dots'), play=document.getElementById('play');
- let i=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
- const dotButtons=captions.map((c,n)=>{
-   const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(n+1));
-   b.onclick=()=>{show(n);restart()};dots.appendChild(b);return b;
- });
- function show(n){
-   i=(n+captions.length)%captions.length;
-   img.src='photos/memory-'+(i+1)+'.jpg';img.alt=alts[i];caption.textContent=captions[i];
-   dotButtons.forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));
-   img.animate([{opacity:.25,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});
- }
- function restart(){
-   clearInterval(timer);if(playing)timer=setInterval(()=>show(i+1),6500);
-   play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
- }
- document.getElementById('prev').onclick=()=>{show(i-1);restart()};
- document.getElementById('next').onclick=()=>{show(i+1);restart()};
- play.onclick=()=>{playing=!playing;restart()};
- let startX=0;img.addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});
- img.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){show(i+(dx<0?1:-1));restart()}},{passive:true});
- for(let n=0;n<24;n++){
+ const sky=document.getElementById('gardenGlow');
+ for(let n=0;n<28;n++){
    const e=document.createElement('span');e.className='glimmer';e.textContent=['✧','♥','✦','·'][n%4];
    e.style.left=(Math.random()*100)+'%';e.style.fontSize=(10+Math.random()*15)+'px';
-   e.style.setProperty('--time',(9+Math.random()*10)+'s');e.style.setProperty('--delay',(-Math.random()*18)+'s');
-   document.getElementById('gardenGlow').appendChild(e);
+   e.style.setProperty('--time',(9+Math.random()*10)+'s');e.style.setProperty('--delay',(-Math.random()*18)+'s');sky.appendChild(e);
  }
- show(0);restart();
+ const cards=[...document.querySelectorAll('.memoryCard')], dlg=document.getElementById('viewer');
+ let i=0;
+ function show(n){i=(n+cards.length)%cards.length; const im=cards[i].querySelector('img');
+ const large=document.getElementById('largePhoto');large.src=im.src;large.alt=im.alt;
+ document.getElementById('largeCaption').textContent=cards[i].querySelector('span').textContent;}
+ cards.forEach((c,n)=>c.onclick=()=>{show(n);dlg.showModal()});
+ document.getElementById('closeView').onclick=()=>dlg.close();
+ document.getElementById('backView').onclick=()=>show(i-1);
+ document.getElementById('nextView').onclick=()=>show(i+1);
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 })();
 </script>
 </body>
