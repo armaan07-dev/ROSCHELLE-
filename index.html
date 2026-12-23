@@ -100,6 +100,10 @@ function addPetal(fr, o, mode, nPts, nHair) {
     let c;
     if (mode === 'leaf') {
       c = mix3(C.leafD, C.leafL, 0.25 + 0.5 * rand() * u); if (av < 0.06) c = mix3(c, C.leafL, 0.6);
+    } else if (mode === 'rose') {
+      c = mix3(C.deep, C.crimson, smooth(0.05, 0.8, u));
+      c = mix3(c, C.pink, smooth(0.52, 1, u) * 0.8);
+      c = mix3(c, C.pale, Math.max(smooth(0.87, 1, av), smooth(0.92, 1, u)) * 0.48);
     } else if (mode === 'wilt') {
       c = mix3(C.wiltY, C.wiltP, smooth(0.25, 0.9, av) * 0.8 + 0.15 * Math.sin(u * 9 + v * 3));
       c = mix3(c, C.pale, smooth(0.86, 1, av) * 0.8);
@@ -223,28 +227,60 @@ function addStem(a, ctrl, b, rad) {
   }
 }
 
-function buildScene() {
-  const root = [0.12, -2.5, -0.35];
-  const F = [
-    { c: [-0.52, 0.80, 0.00], a: [-0.72, 0.28, 0.63], L: 1.15 },
-    { c: [0.52, 0.18, 0.28], a: [0.30, 0.02, 0.95], L: 1.2 },
-    { c: [-0.60, -0.85, 0.12], a: [-0.42, -0.5, 0.75], L: 1.18 },
-  ];
-  const wilt = { c: [0.78, -0.8, -0.1], a: [0.22, -0.95, 0.2], L: 0.95 };
-  const bud = { c: [0.34, 1.2, -0.3], a: [0.25, 0.95, 0.15], L: 0.72 };
-  for (const f of [...F, wilt, bud]) {
-    const ax = norm(f.a), back = [f.c[0] - ax[0] * 0.7, f.c[1] - ax[1] * 0.7 - 0.3, f.c[2] - ax[2] * 0.7];
-    addStem(f.c, back, root, 0.032);
+function addRose(center, axis, L, palette) {
+  const fr = frame(center, axis);
+  const saved = [C.deep, C.crimson, C.pink, C.pale];
+  [C.deep, C.crimson, C.pink, C.pale] = palette;
+  const phase = rnd(0, TAU);
+  for (let ring = 0; ring < 5; ring++) {
+    const count = [7, 6, 5, 4, 3][ring];
+    const size = L * [1, .85, .68, .50, .32][ring];
+    for (let j = 0; j < count; j++) {
+      const az = phase + j * TAU / count + ring * 1.11;
+      const o = {L:size, W:size * .48, az,
+        phi0: .25 - ring * .035, a1: .55 - ring * .09,
+        a2: 1.2 - ring * .16, tw:rnd(-.25,.25), bend:rnd(-.1,.1),
+        k:.34, ruf:.045, fr:12, ph:rnd(0,TAU)};
+      addPetal(fr, o, 'rose', 2600, 65);
+    }
   }
-  addLeaf([0.05, 0.75, -0.3], [0.2, 0.9, 0.3], 0.3, 0.9);
-  addLeaf([0.1, -0.2, -0.3], [-0.1, 0.9, 0.3], 2.6, 0.85);
-  addLeaf([0.2, -0.5, -0.35], [0.5, 0.7, 0.3], 0.0, 0.95);
-  addLeaf([0.1, -1.4, -0.3], [-0.5, 0.6, 0.4], 3.3, 0.8);
-  addLeaf([0.55, 0.9, -0.4], [0.6, 0.6, 0.2], 0.4, 0.7);
-  addBud(bud.c, bud.a, bud.L);
-  addLily(wilt.c, wilt.a, wilt.L, { wilt: true, n: 9000 });
-  for (const f of F) addLily(f.c, f.a, f.L);
-
+  C.deep = saved[0]; C.crimson = saved[1]; C.pink = saved[2]; C.pale = saved[3];
+}
+function buildScene() {
+  const palettes = [
+    [[.28,.005,.035],[.72,.025,.12],[1,.20,.30],[1,.65,.66]],
+    [[.42,.035,.14],[.92,.21,.38],[1,.52,.65],[1,.83,.86]],
+    [[.48,.22,.08],[.94,.61,.30],[1,.79,.53],[1,.94,.79]]
+  ];
+  const flowers = [
+    [-.04,.93,.22,.73,1],[-.85,.60,.02,.66,0],[.81,.57,.02,.66,1],
+    [-1.28,-.10,-.12,.58,2],[-.49,-.10,.43,.68,1],
+    [.42,-.13,.43,.68,0],[1.27,-.11,-.12,.58,2]
+  ];
+  const root = [0,-2.45,-.18];
+  flowers.forEach(([x,y,z,L,p],i) => {
+    addStem([x,y,z],[x*.62,y-.8,z-.32],root,.026);
+    addRose([x,y,z],[x*.20,.26,1],L,palettes[p]);
+  });
+  for(let i=0;i<9;i++) {
+    const side = i%2 ? 1 : -1;
+    const y = -.48 - i*.15;
+    addLeaf([side*(.15+i*.025),y,-.22],[side*.55,.65,.3],rnd(0,TAU),rnd(.43,.72));
+  }
+  // Paper wrapping and ribbon around the gathered stems.
+  for(let i=0;i<26000;i++){
+    const t=rand(), th=rnd(0,TAU);
+    const r=(.10+.58*t)*(1+.055*Math.cos(9*th));
+    const p=[r*Math.cos(th),-2.30+1.04*t,-.20+r*.32*Math.sin(th)];
+    const light=(.63+.20*Math.cos(th-1)+.08*Math.cos(9*th))*rnd(.85,1.12);
+    put(PTS,p,[.90*light,.55*light,.60*light],[0,0,0],rand(),0);
+  }
+  for(let i=0;i<4500;i++){
+    const th=rnd(0,TAU), y=rnd(-2.08,-1.96);
+    const r=.24+(y+2.08)*.54;
+    put(PTS,[r*Math.cos(th),y,-.20+r*.34*Math.sin(th)],
+      [1,.72,.32].map(c=>c*rnd(.65,1)),[0,0,0],rand(),0);
+  }
   const bins = new Map(), bh = 0.022;
   surfSamples.forEach((p, i) => { const k = Math.floor(p[1] / bh); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(i); });
   let made = 0, guard = 0;
