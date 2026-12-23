@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rose Bouquet for Roschelle</title>
+<title>Roschelle’s Rose Garden</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -15,21 +15,33 @@
 </style>
 
 <style>
-#magic {position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-.spark {position:absolute;bottom:-30px;color:#ffc1d6;opacity:0;animation:rise var(--dur) linear infinite;animation-delay:var(--delay);text-shadow:0 0 10px #ff6699}
-@keyframes rise {0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.8}80%{opacity:.45}100%{transform:translate(var(--drift),-110vh) scale(1.2);opacity:0}}
-#memory {position:fixed;z-index:3;right:3vw;bottom:5vh;width:clamp(130px,19vw,240px);text-align:center;color:#ffe1ec;font:13px system-ui,sans-serif}
-#photoFrame {padding:9px 9px 18px;background:linear-gradient(145deg,#ffe3e9,#d98da8);border-radius:5px;box-shadow:0 0 25px #ff568a55;transform:rotate(3deg);animation:floatFrame 4s ease-in-out infinite}
-#photoCaption {color:#571e38;font:italic 15px Georgia,serif;margin:10px 3px 0;line-height:1.25}
-#photoFrame img {width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px}
-#photoFrame[hidden],#photoNav[hidden] {display:none}
-@keyframes floatFrame {50%{transform:translateY(-7px) rotate(-2deg)}}
-#memory label,#memory button {display:inline-block;border:1px solid #e9a4bd;background:#24121d;color:#ffe2ed;border-radius:20px;padding:8px 12px;cursor:pointer;font:inherit;margin:5px 2px}
-#memory input {position:absolute;width:1px;height:1px;opacity:0}
-#memory input:focus-visible + label {outline:2px solid white}
-#photoNav {margin-top:8px}
-@media(max-width:600px){#memory{right:12px;bottom:35px;width:115px;font-size:11px}#memory label,#memory button{padding:6px 8px}#hint{left:8px;right:auto;max-width:55%;text-align:left}}
-@media(prefers-reduced-motion:reduce){.spark,#photoFrame{animation:none}}
+body{font-family:system-ui,sans-serif;color:#ffe4ee;background:radial-gradient(ellipse at 74% 45%,#30101f 0%,#100912 45%,#050408 80%)}
+canvas{left:auto;right:0;width:61%;height:100%}
+#dedication,#hint{display:none}
+#gallery{position:fixed;z-index:3;left:4vw;top:50%;transform:translateY(-50%);width:min(33vw,390px);text-align:center}
+#gallery .eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#f3adc7;margin:0}
+#gallery h1{font:400 clamp(30px,4.5vw,58px) Georgia,serif;letter-spacing:.035em;margin:5px 0 14px;color:#ffe4ee}
+#card{border:1px solid #f2aac366;background:linear-gradient(145deg,#311d2b,#140d17);padding:10px;border-radius:18px;box-shadow:0 14px 50px #0008,0 0 22px #f071a12b}
+#portrait{width:100%;height:min(49vh,480px);object-fit:contain;display:block;border-radius:10px;background:#0e0911}
+#caption{font:italic clamp(15px,2.1vw,23px) Georgia,serif;color:#ffd4e4;min-height:1.4em;margin:10px 2px 5px}
+#controls{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px}
+#controls button{border:1px solid #d28da8;background:#23121d;color:#ffe1eb;border-radius:30px;padding:8px 12px;cursor:pointer;font:inherit;line-height:1}
+#dots{display:flex;gap:7px;justify-content:center;align-items:center}
+#dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#704459;cursor:pointer}
+#dots button[aria-current=true]{background:#ffaccb;box-shadow:0 0 10px #ff7ba7}
+#controls button:focus-visible,#dots button:focus-visible{outline:2px solid white;outline-offset:3px}
+#gardenGlow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.glimmer{position:absolute;bottom:-25px;color:#ffb7d1;opacity:0;animation:glide var(--time) linear infinite;animation-delay:var(--delay);text-shadow:0 0 12px #ff649b}
+@keyframes glide{0%{opacity:0;transform:translate(0,0)}15%{opacity:.65}85%{opacity:.4}100%{opacity:0;transform:translate(35px,-110vh)}}
+#dedicationNote{font:italic 14px Georgia,serif;color:#e9a8bf;margin:12px 0 0}
+@media(max-width:700px){
+ canvas{width:100%;height:100%;opacity:.38}
+ #gallery{left:50%;top:50%;transform:translate(-50%,-50%);width:min(76vw,330px)}
+ #gallery h1{font-size:clamp(30px,8vw,45px);margin-bottom:8px}
+ #portrait{height:43vh;max-height:420px}
+ #card{padding:8px}#caption{font-size:18px}#dedicationNote{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.glimmer{animation:none}}
 </style>
 </head>
 <body>
@@ -363,7 +375,7 @@ function bind(o) {
 let W, H, DPR;
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR;
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR;
   gl.viewport(0, 0, cv.width, cv.height);
 }
 addEventListener('resize', resize); resize();
@@ -404,50 +416,53 @@ function frameLoop(now) {
 requestAnimationFrame(frameLoop);
 </script>
 
-<div id="magic" aria-hidden="true"></div>
-<aside id="memory" aria-label="Photo memories">
-  <div id="photoFrame" hidden><img id="memoryImage" alt="Roschelle photo memory"><p id="photoCaption"></p></div>
-  <div id="photoNav" hidden><button id="prevPhoto" aria-label="Previous photo">‹</button><button id="nextPhoto" aria-label="Next photo">›</button></div>
-  <input id="pickPhotos" type="file" accept="image/*" multiple>
-  <label for="pickPhotos">Add photos</label>
-</aside>
+<div id="gardenGlow" aria-hidden="true"></div>
+<section id="gallery" aria-label="Roschelle's photo memories">
+<p class="eyebrow">A little garden for</p><h1>Roschelle</h1>
+<div id="card">
+<img id="portrait" src="photos/memory-1.jpg" alt="Roschelle with a strawberry filter">
+<p id="caption" aria-live="polite">Strawberry sunshine 🍓</p>
+</div>
+<div id="controls">
+<button id="prev" aria-label="Previous photo">‹</button>
+<div id="dots"></div>
+<button id="next" aria-label="Next photo">›</button>
+<button id="play" aria-label="Pause slideshow">Ⅱ</button>
+</div>
+<p id="dedicationNote">A bouquet and a few sweet memories ♡</p>
+</section>
 <script>
 (() => {
- const sky=document.getElementById('magic');
- for(let i=0;i<32;i++){
-   const el=document.createElement('span');el.className='spark';
-   el.textContent=['✧','♥','✦','·'][i%4];
-   el.style.left=(Math.random()*100)+'%';el.style.fontSize=(9+Math.random()*16)+'px';
-   el.style.setProperty('--dur',(8+Math.random()*9)+'s');
-   el.style.setProperty('--delay',(-Math.random()*16)+'s');
-   el.style.setProperty('--drift',(Math.random()*100-50)+'px');sky.appendChild(el);
- }
- let photos=[], index=0;
  const captions=['Strawberry sunshine 🍓','That smile could brighten the whole day 💗','Peace signs and puppy eyes 🐾✌️','Strawberry glasses & snack time 🍞🍓'];
- function captionFor(name,i){
-   if(name.includes('11.33.54') && name.includes('(1)'))return captions[0];
-   if(name.includes('11.33.54'))return captions[1];
-   if(name.includes('11.33.57'))return captions[2];
-   if(name.includes('11.33.58'))return captions[3];
-   return captions[i%captions.length];
- }
- const image=document.getElementById('memoryImage');
- function show(){
-   if(!photos.length)return;
-   image.src=photos[index].url;
-   document.getElementById('photoCaption').textContent=photos[index].caption;
-   document.getElementById('photoFrame').hidden=false;
-   document.getElementById('photoNav').hidden=photos.length<2;
- }
- function step(n){if(photos.length){index=(index+n+photos.length)%photos.length;show();}}
- document.getElementById('pickPhotos').addEventListener('change',e=>{
-   photos.forEach(p=>URL.revokeObjectURL(p.url));
-   photos=Array.from(e.target.files).filter(f=>f.type.startsWith('image/')).map((f,i)=>({url:URL.createObjectURL(f),caption:captionFor(f.name,i)}));
-   index=0;show();
+ const alts=['Roschelle with a strawberry filter','Roschelle smiling','Roschelle in a cap and glasses making a peace sign','Roschelle with strawberry glasses and a snack'];
+ const img=document.getElementById('portrait'), caption=document.getElementById('caption'), dots=document.getElementById('dots'), play=document.getElementById('play');
+ let i=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+ const dotButtons=captions.map((c,n)=>{
+   const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(n+1));
+   b.onclick=()=>{show(n);restart()};dots.appendChild(b);return b;
  });
- document.getElementById('prevPhoto').onclick=()=>step(-1);
- document.getElementById('nextPhoto').onclick=()=>step(1);
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>step(1),5000);
+ function show(n){
+   i=(n+captions.length)%captions.length;
+   img.src='photos/memory-'+(i+1)+'.jpg';img.alt=alts[i];caption.textContent=captions[i];
+   dotButtons.forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));
+   img.animate([{opacity:.25,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400});
+ }
+ function restart(){
+   clearInterval(timer);if(playing)timer=setInterval(()=>show(i+1),6500);
+   play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
+ }
+ document.getElementById('prev').onclick=()=>{show(i-1);restart()};
+ document.getElementById('next').onclick=()=>{show(i+1);restart()};
+ play.onclick=()=>{playing=!playing;restart()};
+ let startX=0;img.addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});
+ img.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){show(i+(dx<0?1:-1));restart()}},{passive:true});
+ for(let n=0;n<24;n++){
+   const e=document.createElement('span');e.className='glimmer';e.textContent=['✧','♥','✦','·'][n%4];
+   e.style.left=(Math.random()*100)+'%';e.style.fontSize=(10+Math.random()*15)+'px';
+   e.style.setProperty('--time',(9+Math.random()*10)+'s');e.style.setProperty('--delay',(-Math.random()*18)+'s');
+   document.getElementById('gardenGlow').appendChild(e);
+ }
+ show(0);restart();
 })();
 </script>
 </body>
