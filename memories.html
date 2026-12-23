@@ -20,6 +20,7 @@
 @keyframes rise {0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.8}80%{opacity:.45}100%{transform:translate(var(--drift),-110vh) scale(1.2);opacity:0}}
 #memory {position:fixed;z-index:3;right:3vw;bottom:5vh;width:clamp(130px,19vw,240px);text-align:center;color:#ffe1ec;font:13px system-ui,sans-serif}
 #photoFrame {padding:9px 9px 18px;background:linear-gradient(145deg,#ffe3e9,#d98da8);border-radius:5px;box-shadow:0 0 25px #ff568a55;transform:rotate(3deg);animation:floatFrame 4s ease-in-out infinite}
+#photoCaption {color:#571e38;font:italic 15px Georgia,serif;margin:10px 3px 0;line-height:1.25}
 #photoFrame img {width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px}
 #photoFrame[hidden],#photoNav[hidden] {display:none}
 @keyframes floatFrame {50%{transform:translateY(-7px) rotate(-2deg)}}
@@ -405,7 +406,7 @@ requestAnimationFrame(frameLoop);
 
 <div id="magic" aria-hidden="true"></div>
 <aside id="memory" aria-label="Photo memories">
-  <div id="photoFrame" hidden><img id="memoryImage" alt="Roschelle photo memory"></div>
+  <div id="photoFrame" hidden><img id="memoryImage" alt="Roschelle photo memory"><p id="photoCaption"></p></div>
   <div id="photoNav" hidden><button id="prevPhoto" aria-label="Previous photo">‹</button><button id="nextPhoto" aria-label="Next photo">›</button></div>
   <input id="pickPhotos" type="file" accept="image/*" multiple>
   <label for="pickPhotos">Add photos</label>
@@ -422,17 +423,26 @@ requestAnimationFrame(frameLoop);
    el.style.setProperty('--drift',(Math.random()*100-50)+'px');sky.appendChild(el);
  }
  let photos=[], index=0;
+ const captions=['Strawberry sunshine 🍓','That smile could brighten the whole day 💗','Peace signs and puppy eyes 🐾✌️','Strawberry glasses & snack time 🍞🍓'];
+ function captionFor(name,i){
+   if(name.includes('11.33.54') && name.includes('(1)'))return captions[0];
+   if(name.includes('11.33.54'))return captions[1];
+   if(name.includes('11.33.57'))return captions[2];
+   if(name.includes('11.33.58'))return captions[3];
+   return captions[i%captions.length];
+ }
  const image=document.getElementById('memoryImage');
  function show(){
    if(!photos.length)return;
-   image.src=photos[index];
+   image.src=photos[index].url;
+   document.getElementById('photoCaption').textContent=photos[index].caption;
    document.getElementById('photoFrame').hidden=false;
    document.getElementById('photoNav').hidden=photos.length<2;
  }
  function step(n){if(photos.length){index=(index+n+photos.length)%photos.length;show();}}
  document.getElementById('pickPhotos').addEventListener('change',e=>{
-   photos.forEach(u=>URL.revokeObjectURL(u));
-   photos=Array.from(e.target.files).filter(f=>f.type.startsWith('image/')).map(f=>URL.createObjectURL(f));
+   photos.forEach(p=>URL.revokeObjectURL(p.url));
+   photos=Array.from(e.target.files).filter(f=>f.type.startsWith('image/')).map((f,i)=>({url:URL.createObjectURL(f),caption:captionFor(f.name,i)}));
    index=0;show();
  });
  document.getElementById('prevPhoto').onclick=()=>step(-1);
