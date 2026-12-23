@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For Roschelle · Lily</title>
+<title>Rose Bouquet for Roschelle</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -17,7 +17,7 @@
 <body>
 <canvas id="gl"></canvas>
 <header id="dedication"><small>For</small><h1>ROSCHELLE</h1></header>
-<div id="hint">Move your mouse or finger to explore · Space to pause</div>
+<div id="hint">Move your mouse or finger to explore</div>
 <script>
 
 const TAU = Math.PI * 2;
@@ -241,7 +241,8 @@ function addRose(center, axis, L, palette) {
         phi0: .25 - ring * .035, a1: .55 - ring * .09,
         a2: 1.2 - ring * .16, tw:rnd(-.25,.25), bend:rnd(-.1,.1),
         k:.34, ruf:.045, fr:12, ph:rnd(0,TAU)};
-      addPetal(fr, o, 'rose', 2600, 65);
+      const raised = frame(center.map((v,k) => v + norm(axis)[k] * L * ring * .10), axis);
+      addPetal(raised, o, 'rose', 3000, 65);
     }
   }
   C.deep = saved[0]; C.crimson = saved[1]; C.pink = saved[2]; C.pale = saved[3];
@@ -284,7 +285,7 @@ function buildScene() {
   const bins = new Map(), bh = 0.022;
   surfSamples.forEach((p, i) => { const k = Math.floor(p[1] / bh); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(i); });
   let made = 0, guard = 0;
-  while (made < 6000 && guard++ < 200000) {
+  while (made < 0 && guard++ < 200000) {
     const a = surfSamples[rand() * surfSamples.length | 0];
     const row = bins.get(Math.floor(a[1] / bh) + (rand() * 3 | 0) - 1); if (!row) continue;
     const b = surfSamples[row[rand() * row.length | 0]], dx = Math.abs(a[0] - b[0]);
