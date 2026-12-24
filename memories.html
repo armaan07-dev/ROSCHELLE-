@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roschelle’s Rose Garden</title>
+<title>Roschelle’s Christmas Wish Tree</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -78,6 +78,52 @@ canvas{left:0;right:0;width:100%;height:100%}
  .memoryCard:nth-child(4){right:4%;bottom:9%}
 }
 @media(prefers-reduced-motion:reduce){.memoryCard{animation:none}.glimmer{animation:none}}
+</style>
+
+<style>
+html,body{background:radial-gradient(ellipse at 50% 45%,#123e31,#071b18 58%,#040d10);color:#fff0ca;font-family:Georgia,serif;overflow:hidden}
+canvas,#dedication,#hint,.floatingPhotos,#gardenGlow{display:none!important}
+.xmasTitle{position:fixed;z-index:8;top:2.2vh;left:0;right:0;text-align:center;text-shadow:0 2px 14px #00150e}
+.xmasTitle span{font:10px system-ui,sans-serif;letter-spacing:.28em;color:#ffd87b}
+.xmasTitle h1{font:400 clamp(28px,5vw,52px) Georgia,serif;margin:4px 0;color:#ffebbd}
+.xmasTitle p{font:italic clamp(12px,1.7vw,16px) Georgia,serif;margin:3px;color:#cbe8d4}
+.treeStage{position:fixed;left:50%;top:12vh;transform:translateX(-50%);width:min(94vw,760px);height:82vh}
+.tree{position:absolute;inset:0;filter:drop-shadow(0 6px 18px #00120b)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(100deg,#0b5135,#17804b 38%,#0b623a 70%,#06442e);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:10px}
+.tierBack{top:10%;width:48%;height:53%;background:linear-gradient(90deg,#093e2b,#12643c,#083d2a)}
+.tierMid{top:28%;width:70%;height:57%;background:linear-gradient(95deg,#0a472f,#147447 48%,#09492f)}
+.tierFront{top:48%;width:92%;height:49%;background:linear-gradient(95deg,#073e2b,#116541 48%,#073c29)}
+.trunk{position:absolute;left:45%;bottom:0;width:10%;height:14%;background:linear-gradient(90deg,#653816,#b67738,#6d3d1c);border-radius:4px}
+.star{position:absolute;top:2%;left:50%;transform:translateX(-50%);font:clamp(42px,7vw,70px) Georgia;color:#ffe28a;text-shadow:0 0 12px #ffd34d,0 0 32px #ffd34d;animation:starshine 2s ease-in-out infinite alternate}
+@keyframes starshine{to{filter:brightness(1.5);transform:translateX(-50%) scale(1.12)}}
+.lightString{position:absolute;left:15%;width:70%;height:20%;border-bottom:2px solid #e9ba5c;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 3px #ffdc79)}
+.stringOne{top:28%;transform:rotate(7deg)}.stringTwo{top:48%;transform:rotate(-5deg)}.stringThree{top:68%;transform:rotate(4deg)}
+.wish{position:absolute;z-index:5;left:50%;transform:translateX(-50%);width:min(75%,560px);padding:8px 12px;text-align:center;border:1px solid #f4d281;border-radius:25px;background:linear-gradient(90deg,#6b3216,#a45a25 45%,#693216);box-shadow:0 2px 10px #001b12;color:#fff0c7;font:clamp(11px,1.65vw,17px) Georgia,serif}
+.wish span{color:#ffe68a}.wishOne{top:34%}.wishTwo{top:54%}.wishThree{top:74%}
+.treePhoto{position:absolute;z-index:6;width:clamp(66px,10vw,112px);height:clamp(66px,10vw,112px);padding:5px;border:2px solid #ffd77a;border-radius:50%;background:radial-gradient(#fff1bd,#b1742a);box-shadow:0 0 14px #ffdd7a,0 4px 8px #001b10;cursor:pointer;animation:bauble 3s ease-in-out infinite alternate}
+.treePhoto img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.treePhoto>span{position:absolute;right:-6px;bottom:-3px;font-size:clamp(16px,2vw,23px);filter:drop-shadow(0 1px 2px #44220b)}
+.photoA{left:29%;top:21%;animation-delay:-1s}.photoB{right:29%;top:24%;animation-delay:-2.1s}.photoC{left:20%;top:45%;animation-delay:-.6s}.photoD{right:20%;top:47%;animation-delay:-1.5s}
+@keyframes bauble{from{transform:translateY(-4px) rotate(-5deg)}to{transform:translateY(5px) rotate(5deg)}}
+.treePhoto:hover,.treePhoto:focus-visible{z-index:7;transform:scale(1.16);animation-play-state:paused;outline:2px solid white}
+.snow{position:fixed;z-index:9;inset:0;pointer-events:none;overflow:hidden}.snow i{position:absolute;top:-20px;color:#fff;opacity:.7;font-style:normal;animation:flakes linear infinite}
+@keyframes flakes{to{transform:translate(30px,110vh) rotate(340deg);opacity:.1}}
+.xmasFooter{position:fixed;z-index:8;bottom:1.3vh;left:0;right:0;text-align:center;font:italic 13px Georgia,serif;color:#d4e8d3;text-shadow:0 2px 5px #00140c}
+#photoView{z-index:12;position:fixed;background:#123326;color:#fff0ca;border:1px solid #eed080;border-radius:18px;text-align:center;padding:14px;max-width:88vw}
+#photoView::backdrop{background:#03120edb}#photoView img{height:min(63vh,570px);max-width:78vw;object-fit:contain;border-radius:8px}
+#photoView p{font:italic 20px Georgia,serif}#photoView button{border:1px solid #f1d18a;border-radius:24px;background:#145336;color:white;padding:5px 14px;font-size:20px}
+#closePhoto{position:absolute;right:12px;top:12px}
+@media(max-width:600px){
+ .xmasTitle{top:1vh}.xmasTitle h1{font-size:30px}.xmasTitle p{font-size:12px}
+ .treeStage{top:11vh;height:83vh;width:100vw}
+ .tierBack{width:68%;height:53%}.tierMid{width:86%;height:57%}.tierFront{width:99%;height:49%}
+ .wish{width:79%;padding:7px 8px;font-size:11px}
+ .treePhoto{width:68px;height:68px;padding:4px}
+ .photoA{left:25%;top:22%}.photoB{right:25%;top:24%}
+ .photoC{left:12%;top:46%}.photoD{right:12%;top:48%}
+ .xmasFooter{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.treePhoto,.star,.snow i{animation:none}}
 </style>
 </head>
 <body>
@@ -453,33 +499,39 @@ requestAnimationFrame(frameLoop);
 </script>
 
 
-<div id="gardenGlow" aria-hidden="true"></div>
-<header class="gardenTitle"><small> A little garden for </small><h1>Roschelle</h1></header>
-<section class="floatingPhotos" aria-label="Roschelle's floating photo memories">
- <button class="memoryCard" data-i="0"><img src="photos/memory-1.jpg" alt="Roschelle with a strawberry filter"><span>Strawberry sunshine 🍓</span></button>
- <button class="memoryCard" data-i="1"><img src="photos/memory-2.jpg" alt="Roschelle smiling"><span>That smile brightens the day 💗</span></button>
- <button class="memoryCard" data-i="2"><img src="photos/memory-3.jpg" alt="Roschelle making a peace sign"><span>Peace signs & puppy eyes 🐾</span></button>
- <button class="memoryCard" data-i="3"><img src="photos/memory-4.jpg" alt="Roschelle with strawberry glasses"><span>Strawberry snack time 🍞🍓</span></button>
-</section>
-<dialog id="viewer"><button id="closeView" aria-label="Close photo">×</button><img id="largePhoto" alt=""><p id="largeCaption"></p><div><button id="backView" aria-label="Previous photo">‹</button><button id="nextView" aria-label="Next photo">›</button></div></dialog>
+
+<div class="snow" aria-hidden="true"></div>
+<header class="xmasTitle"><span>✦ &nbsp; CHRISTMAS WISHES &nbsp; ✦</span><h1>Roschelle’s Wish Tree</h1><p>A little tree full of love, laughter & big dreams ♡</p></header>
+<main class="treeStage" aria-label="Christmas tree decorated with Roschelle's photos and wishes">
+<div class="tree" aria-hidden="true">
+ <div class="tier tierBack"></div><div class="tier tierMid"></div><div class="tier tierFront"></div>
+ <div class="trunk"></div>
+ <div class="star">★</div>
+ <div class="lightString stringOne"></div><div class="lightString stringTwo"></div><div class="lightString stringThree"></div>
+</div>
+<button class="treePhoto photoA" data-i="0" aria-label="View strawberry photo"><img src="photos/memory-1.jpg" alt="Roschelle in a strawberry filter"><span>🍓</span></button>
+<button class="treePhoto photoB" data-i="1" aria-label="View smiling photo"><img src="photos/memory-2.jpg" alt="Roschelle smiling"><span>♡</span></button>
+<button class="treePhoto photoC" data-i="2" aria-label="View puppy filter photo"><img src="photos/memory-3.jpg" alt="Roschelle with a playful puppy filter"><span>🐻</span></button>
+<button class="treePhoto photoD" data-i="3" aria-label="View snack photo"><img src="photos/memory-4.jpg" alt="Roschelle in a strawberry filter, eating bread"><span>🍞</span></button>
+<div class="wish wishOne"><span>✧</span> Happy, healthy & safe — all of us and our loved ones <span>✧</span></div>
+<div class="wish wishTwo"><span>✧</span> Let’s get rich together 🤣 <span>✧</span></div>
+<div class="wish wishThree"><span>✧</span> Japan together, one day 🇯🇵 <span>✧</span></div>
+</main>
+<footer class="xmasFooter">Made with love for Roschelle &nbsp; ❄ &nbsp; Merry Christmas!</footer>
+<dialog id="photoView"><button id="closePhoto" aria-label="Close">×</button><img id="bigPhoto" alt=""><p id="bigCaption"></p><button id="prevPhoto">‹</button><button id="nextPhoto">›</button></dialog>
 <script>
-(() => {
- const sky=document.getElementById('gardenGlow');
- for(let n=0;n<28;n++){
-   const e=document.createElement('span');e.className='glimmer';e.textContent=['✧','♥','✦','·'][n%4];
-   e.style.left=(Math.random()*100)+'%';e.style.fontSize=(10+Math.random()*15)+'px';
-   e.style.setProperty('--time',(9+Math.random()*10)+'s');e.style.setProperty('--delay',(-Math.random()*18)+'s');sky.appendChild(e);
- }
- const cards=[...document.querySelectorAll('.memoryCard')], dlg=document.getElementById('viewer');
- let i=0;
- function show(n){i=(n+cards.length)%cards.length; const im=cards[i].querySelector('img');
- const large=document.getElementById('largePhoto');large.src=im.src;large.alt=im.alt;
- document.getElementById('largeCaption').textContent=cards[i].querySelector('span').textContent;}
- cards.forEach((c,n)=>c.onclick=()=>{show(n);dlg.showModal()});
- document.getElementById('closeView').onclick=()=>dlg.close();
- document.getElementById('backView').onclick=()=>show(i-1);
- document.getElementById('nextView').onclick=()=>show(i+1);
- dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+(()=>{
+ const wishes=['Strawberry sunshine 🍓','That smile brightens the day 💗','Peace signs & puppy eyes 🐾','Strawberry snack time 🍞'];
+ const buttons=[...document.querySelectorAll('.treePhoto')], d=document.getElementById('photoView');
+ let current=0;
+ function show(n){current=(n+4)%4;const im=buttons[current].querySelector('img');document.getElementById('bigPhoto').src=im.src;document.getElementById('bigPhoto').alt=im.alt;document.getElementById('bigCaption').textContent=wishes[current];}
+ buttons.forEach((b,i)=>b.onclick=()=>{show(i);d.showModal()});
+ document.getElementById('closePhoto').onclick=()=>d.close();
+ document.getElementById('prevPhoto').onclick=()=>show(current-1);
+ document.getElementById('nextPhoto').onclick=()=>show(current+1);
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ const snow=document.querySelector('.snow');
+ for(let i=0;i<48;i++){const f=document.createElement('i');f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*17)+'s';snow.appendChild(f)}
 })();
 </script>
 </body>
