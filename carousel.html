@@ -61,11 +61,32 @@ dialog p{font-style:italic;margin:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
+
+<style>
+.treeBackdrop{position:absolute;z-index:0;left:50%;bottom:0;transform:translateX(-50%);width:min(72vw,560px);height:97%;filter:drop-shadow(0 8px 22px #0006);pointer-events:none}
+.treeTop,.treeMiddle,.treeBase{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(100deg,#0b472f,#187446 42%,#0b5738 72%,#073d2a);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 8px #03170d)}
+.treeTop{top:13%;width:39%;height:38%;background:linear-gradient(90deg,#0a432d,#1b7948,#08412b)}
+.treeMiddle{top:30%;width:61%;height:44%}
+.treeBase{top:49%;width:82%;height:46%;background:linear-gradient(95deg,#083f2b,#14643f,#073c29)}
+.treeWood{position:absolute;bottom:0;left:46%;width:8%;height:13%;background:linear-gradient(90deg,#70431f,#b97c3b,#613718);border-radius:4px}
+.treeStar{position:absolute;z-index:1;top:2%;left:50%;transform:translateX(-50%);font-size:clamp(34px,5vw,54px);color:#ffe28a;text-shadow:0 0 11px #ffe174,0 0 26px #ffc735;animation:treeGlow 1.6s ease-in-out infinite alternate}
+@keyframes treeGlow{to{filter:brightness(1.45);scale:1.12}}
+.treeLamp{position:absolute;z-index:1;width:9px;height:9px;border-radius:50%;background:#ffe99d;box-shadow:0 0 7px 3px #ffdb62,0 0 18px 6px #ffcf4c88;animation:lampBlink 1.7s ease-in-out infinite alternate}
+@keyframes lampBlink{to{opacity:.4;filter:brightness(.7)}}
+.lamp1{left:46%;top:31%}.lamp2{left:59%;top:42%;animation-delay:-.7s}.lamp3{left:31%;top:51%;animation-delay:-1s}.lamp4{left:68%;top:60%;animation-delay:-.3s}.lamp5{left:40%;top:72%;animation-delay:-1.2s}.lamp6{left:57%;top:82%;animation-delay:-.5s}
+.ring{z-index:2}
+@media(max-width:600px){.treeBackdrop{width:min(96vw,430px);height:98%}.treeTop{width:42%}.treeMiddle{width:68%}.treeBase{width:91%}}
+@media(prefers-reduced-motion:reduce){.treeStar,.treeLamp{animation:none}}
+</style>
 </head>
 <body>
 <div class="snow" aria-hidden="true"></div>
 <header><div class="kicker">A CHRISTMAS MEMORY FOR</div><h1>Roschelle</h1><p class="subtitle">A little carousel of our favorite moments ♡</p></header>
 <main class="carouselWrap" aria-label="Spinning photo carousel">
+<div class="treeBackdrop" aria-hidden="true">
+ <div class="treeStar">★</div><div class="treeTop"></div><div class="treeMiddle"></div><div class="treeBase"></div><div class="treeWood"></div>
+ <i class="treeLamp lamp1"></i><i class="treeLamp lamp2"></i><i class="treeLamp lamp3"></i><i class="treeLamp lamp4"></i><i class="treeLamp lamp5"></i><i class="treeLamp lamp6"></i>
+</div>
 <div class="ring" id="ring">
 <figure class="photo"><img src="photos/memory-1.jpg" alt="Roschelle wearing a strawberry filter"><figcaption>Strawberry sunshine 🍓</figcaption></figure>
 <figure class="photo"><img src="photos/memory-2.jpg" alt="Roschelle smiling"><figcaption>That smile brightens the day 💗</figcaption></figure>
