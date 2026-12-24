@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102820">
+<title>Roschelle’s Christmas Carousel</title>
+<style>
+:root{--gold:#f3d58a;--rose:#ffdce6;--green:#173e31;--ink:#10251e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#fff1d5;font-family:Georgia,serif}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 38%,#275344 0,#142f26 43%,#091a15 78%,#050e0c 100%);display:flex;flex-direction:column;align-items:center}
+header{text-align:center;padding:22px 14px 0;z-index:2}
+.kicker{font:10px system-ui,sans-serif;letter-spacing:.32em;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(34px,6vw,58px);margin:5px 0;color:#fff0d0;text-shadow:0 2px 20px #f0c77850}
+.subtitle{margin:0;color:#d5e7d4;font-style:italic;font-size:clamp(13px,2vw,17px)}
+.carouselWrap{width:100%;height:clamp(360px,53vh,510px);display:grid;place-items:center;perspective:1050px;position:relative;margin:3px auto 0}
+.carouselWrap:before{content:"";position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:min(84vw,670px);height:35px;border-radius:50%;background:radial-gradient(ellipse,#e5bf7266,#e5bf7200 72%);filter:blur(7px)}
+.ring{position:relative;width:205px;height:310px;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.photo{position:absolute;inset:0;margin:0;padding:8px 8px 12px;border:1px solid #f0d596;border-radius:14px;background:linear-gradient(145deg,#fff0d6,#dfb880);box-shadow:0 16px 35px #0007,0 0 20px #f2d28c55;backface-visibility:hidden;overflow:hidden}
+.photo img{width:100%;height:252px;display:block;object-fit:cover;border-radius:8px;background:#183b2d}
+.photo figcaption{color:#563c29;text-align:center;font-style:italic;font-size:15px;margin-top:8px}
+.photo:nth-child(1){transform:rotateY(0deg) translateZ(155px)}
+.photo:nth-child(2){transform:rotateY(90deg) translateZ(155px)}
+.photo:nth-child(3){transform:rotateY(180deg) translateZ(155px)}
+.photo:nth-child(4){transform:rotateY(270deg) translateZ(155px)}
+.controls{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:-2px;z-index:2}
+.controls button,.giftBtn{color:#fff0d0;border:1px solid #e4c47d;background:linear-gradient(145deg,#28543e,#123425);box-shadow:0 3px 12px #0006;border-radius:28px;padding:9px 16px;font:15px Georgia,serif;cursor:pointer}
+.controls button:hover,.giftBtn:hover{background:#376b4b}
+#count{min-width:48px;text-align:center;font:12px system-ui,sans-serif;color:#e8d6ab}
+.wishes{z-index:2;width:min(94vw,850px);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 12px 10px}
+.wish{min-height:94px;border:1px solid #e7ca86a6;border-radius:13px;background:linear-gradient(145deg,#143e30df,#10271fdf);box-shadow:0 5px 18px #0004, inset 0 0 22px #f5d7780b;display:grid;place-items:center;text-align:center;padding:12px;color:#ffedc5;font-size:clamp(13px,1.65vw,17px);line-height:1.4}
+.wish b{display:block;color:#e8c775;font:10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.bottom{z-index:2;display:flex;align-items:center;gap:13px;padding:3px 12px 16px;text-align:center}
+.giftBtn{border-radius:12px;padding:11px 18px;background:linear-gradient(145deg,#a82b40,#712034);animation:giftPulse 2s ease-in-out infinite;box-shadow:0 0 16px #f1cb7050}
+@keyframes giftPulse{50%{box-shadow:0 0 25px #f5d373a6;transform:translateY(-2px)}}
+.credit{font-size:12px;color:#d9e3d3}
+.snow{position:fixed;z-index:1;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-24px;color:#fff8dcaa;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(32px,110svh,0) rotate(300deg);opacity:.12}}
+dialog{max-width:min(92vw,570px);max-height:94svh;border:1px solid var(--gold);border-radius:18px;padding:17px 18px 12px;background:linear-gradient(145deg,#214536,#10251e);color:#fff0d0;text-align:center;box-shadow:0 22px 90px #000b}
+dialog::backdrop{background:#030c09db}
+dialog h2{font:400 25px Georgia,serif;margin:5px 42px 12px}
+dialog video{width:auto;height:min(61svh,530px);max-width:78vw;background:#000;border-radius:10px}
+dialog p{font-style:italic;margin:8px}
+#close{position:absolute;right:10px;top:8px;border:1px solid var(--gold);border-radius:50%;background:#183c2d;color:#fff;padding:3px 11px;font-size:22px;cursor:pointer}
+@media(max-width:600px){
+ header{padding-top:18px}
+ .carouselWrap{height:clamp(335px,49svh,430px);margin-top:0}
+ .ring{width:180px;height:280px}
+ .photo{padding:7px 7px 10px}
+ .photo img{height:228px}
+ .photo:nth-child(1){transform:rotateY(0deg) translateZ(137px)}
+ .photo:nth-child(2){transform:rotateY(90deg) translateZ(137px)}
+ .photo:nth-child(3){transform:rotateY(180deg) translateZ(137px)}
+ .photo:nth-child(4){transform:rotateY(270deg) translateZ(137px)}
+ .wishes{grid-template-columns:1fr;gap:7px;width:min(90vw,400px);margin-top:12px}
+ .wish{min-height:58px;padding:8px 13px;font-size:14px}
+ .wish b{display:inline;margin-right:7px}
+ .bottom{padding-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<header><div class="kicker">A CHRISTMAS MEMORY FOR</div><h1>Roschelle</h1><p class="subtitle">A little carousel of our favorite moments ♡</p></header>
+<main class="carouselWrap" aria-label="Spinning photo carousel">
+<div class="ring" id="ring">
+<figure class="photo"><img src="photos/memory-1.jpg" alt="Roschelle wearing a strawberry filter"><figcaption>Strawberry sunshine 🍓</figcaption></figure>
+<figure class="photo"><img src="photos/memory-2.jpg" alt="Roschelle smiling"><figcaption>That smile brightens the day 💗</figcaption></figure>
+<figure class="photo"><img src="photos/memory-3.jpg" alt="Roschelle making a peace sign with a playful filter"><figcaption>Peace signs & puppy eyes 🐾</figcaption></figure>
+<figure class="photo"><img src="photos/memory-4.jpg" alt="Roschelle in a strawberry filter, eating bread"><figcaption>Strawberry snack time 🍞🍓</figcaption></figure>
+</div>
+</main>
+<nav class="controls" aria-label="Carousel controls"><button id="prev" aria-label="Previous photo">‹ &nbsp; Back</button><span id="count" aria-live="polite">1 / 4</span><button id="next" aria-label="Next photo">Next &nbsp; ›</button></nav>
+<section class="wishes" aria-label="Roschelle's Christmas wishes">
+<div class="wish"><span><b>For everyone</b>May we, our families, and friends be happy, healthy, and safe ✨</span></div>
+<div class="wish"><span><b>Big dreams</b>Let’s become rich together 🤣💰</span></div>
+<div class="wish"><span><b>Someday soon</b>Japan together 🇯🇵✈️</span></div>
+</section>
+<footer class="bottom"><button class="giftBtn" id="openGift">🎁 Tap to open your gift</button><span class="credit">Made with love for Roschelle ♡</span></footer>
+<dialog id="gift"><button id="close" aria-label="Close">×</button><h2>A little Christmas surprise 💝</h2><video id="video" controls playsinline preload="metadata" poster="photos/memory-1.jpg"><source src="photos/roschelle-gift.mp4" type="video/mp4"></video><p>With love, for Roschelle ♡</p></dialog>
+<script>
+(()=>{
+ const ring=document.getElementById('ring'),count=document.getElementById('count');
+ let index=0;
+ function set(n){index=(n+4)%4;ring.style.transform='rotateY('+(-index*90)+'deg)';count.textContent=(index+1)+' / 4'}
+ document.getElementById('prev').onclick=()=>set(index-1);
+ document.getElementById('next').onclick=()=>set(index+1);
+ let start=0;
+ ring.addEventListener('touchstart',e=>start=e.changedTouches[0].screenX,{passive:true});
+ ring.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-start;if(Math.abs(dx)>35)set(index+(dx<0?1:-1))},{passive:true});
+ setInterval(()=>set(index+1),6500);
+ const d=document.getElementById('gift'),v=document.getElementById('video');
+ document.getElementById('openGift').onclick=()=>{d.showModal();v.currentTime=0;v.play().catch(()=>{})};
+ function close(){v.pause();d.close()}
+ document.getElementById('close').onclick=close;
+ d.addEventListener('close',()=>v.pause());
+ d.addEventListener('click',e=>{if(e.target===d)close()});
+ const snow=document.querySelector('.snow');
+ for(let i=0;i<42;i++){const f=document.createElement('i');f.textContent=['❄','✦','·'][i%3];f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+})();
+</script>
+</body>
+</html>
